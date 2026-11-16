@@ -416,7 +416,9 @@ test('SSG documents include highlighted code and remain readable without JavaScr
   await expect(page.locator('.token.tag:visible').first()).toBeVisible();
   await expect(page.locator('pre').first()).toContainText('Edge.Surface');
   await page.goto('http://127.0.0.1:4183/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A little more alive.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Directional highlights for your UI.',
+  );
   await expect(page.getByRole('rowheader')).toHaveCount(3);
   await context.close();
 });
@@ -435,7 +437,7 @@ test('skip link, code scrolling, zoom reflow and high-contrast code stay usable'
   await expect(page.locator('main')).toBeFocused();
   await page.goto('/docs/react/usage/');
   await page
-    .getByRole('group', { name: 'One light, your components', exact: true })
+    .getByRole('group', { name: 'Share a light across components', exact: true })
     .getByRole('tab', { name: 'Code', exact: true })
     .click();
   const code = page.locator('pre:visible').last();
@@ -614,7 +616,9 @@ test('home and docs navigate without reloading or resetting the theme and header
   ).toBe(true);
   expect((await brand.boundingBox())?.x).toBe(before?.x);
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A little more alive.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Directional highlights for your UI.',
+  );
   await page.goForward();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Introduction');
   expect(documents).toBe(0);
@@ -790,10 +794,12 @@ test('shared light demo uses site settings and shows concise integration code', 
     }),
   );
   await page
-    .getByRole('group', { name: 'One light, your components', exact: true })
+    .getByRole('group', { name: 'Share a light across components', exact: true })
     .getByRole('tab', { name: 'Code', exact: true })
     .click();
-  await page.getByRole('button', { name: 'Copy One light, your components', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Copy Share a light across components', exact: true })
+    .click();
   const copied = await page.evaluate(() => (window as unknown as { copied: string }).copied);
   expect(copied).toContain('<Edge.Provider>');
   expect(copied).toContain('<Edge.Surface>Example card</Edge.Surface>');
@@ -1230,10 +1236,10 @@ test('React Integration teaches components and links advanced hooks to the API',
     'href',
     '/docs/react/use-surface/#use-surface',
   );
-  const example = page.getByRole('group', { name: 'One light, your components', exact: true });
+  const example = page.getByRole('group', { name: 'Share a light across components', exact: true });
   await example.getByRole('tab', { name: 'Code', exact: true }).click();
   const code = example.getByRole('region', {
-    name: 'One light, your components code',
+    name: 'Share a light across components code',
     exact: true,
   });
   await expect(code).toContainText('<Edge.Provider>');

@@ -39,7 +39,7 @@ for (const width of [390, 1440]) {
           const frames = await page.evaluate(() => window.headingFrames);
           expect(frames.length).toBeGreaterThanOrEqual(120);
           expect([...new Set(frames)]).toHaveLength(1);
-          let expectedSize = '24px';
+          let expectedSize = '32px';
           if (path === '/') expectedSize = width === 390 ? '30px' : '44px';
           expect(frames[0]?.startsWith(`${expectedSize}|`)).toBe(true);
         }
