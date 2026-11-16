@@ -80,7 +80,10 @@ test('development serves styled content before JavaScript and hydrates it on ref
     await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
     await page.reload();
     await expect(page.locator('#root')).toHaveAttribute('data-path', '/docs/');
-    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 10)');
+    await expect(page.locator('body')).toHaveCSS(
+      'background-color',
+      'lab(2.42319 -0.167787 -0.477722)',
+    );
     expect(errors).toEqual([]);
   } finally {
     await noScript.close();

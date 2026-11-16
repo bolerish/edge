@@ -37,15 +37,15 @@ catalogs:
     vite: 8.3.5
     vitest: 5.1.0
   2026-11-03--bolerish-stable:
-    '@bolerish/ui': 0.18.1
-    '@bolerish/tokens': 0.18.1
+    '@bolerish/ui': 1.0.1
+    '@bolerish/tokens': 1.0.1
 
 minimumReleaseAgeExclude:
   - '@vitest/mocker@5.1.0'
   - '@vitest/spy@5.1.0'
   - vitest@5.1.0
-  - '@bolerish/tokens@0.18.1'
-  - '@bolerish/ui@0.18.1'
+  - '@bolerish/tokens@1.0.1'
+  - '@bolerish/ui@1.0.1'
 
 # Stryker's sandbox preprocessor needs the JavaScript compiler API.
 # Keep its compatibility dependency separate from the project's native TS 7 compiler.

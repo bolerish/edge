@@ -52,7 +52,10 @@ test('refresh preserves the stored theme before and after hydration', async ({ p
     );
     expect(transitions).toContain('dark');
     expect(transitions).not.toContain('light');
-    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 10)');
+    await expect(page.locator('body')).toHaveCSS(
+      'background-color',
+      'lab(2.42319 -0.167787 -0.477722)',
+    );
   }
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-bolerish-theme', 'light');
@@ -85,13 +88,19 @@ test('StyleX layout and colors are present before hydration on cold load and ref
       await expect(hero).toHaveCSS('position', 'absolute');
       await expect(hero).toHaveCSS('height', '200px');
       await expect(code).toHaveCSS('border-top-width', '1px');
-      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 10)');
+      await expect(page.locator('body')).toHaveCSS(
+        'background-color',
+        'lab(2.42319 -0.167787 -0.477722)',
+      );
       const initial = await hero.boundingBox();
       release();
       await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
       expect(await hero.boundingBox()).toEqual(initial);
       await expect(code).toHaveCSS('border-top-width', '1px');
-      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(8, 9, 10)');
+      await expect(page.locator('body')).toHaveCSS(
+        'background-color',
+        'lab(2.42319 -0.167787 -0.477722)',
+      );
     }
   } finally {
     release();
