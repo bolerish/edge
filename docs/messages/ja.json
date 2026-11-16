@@ -32,7 +32,7 @@
   "open_navigation": "ナビゲーションを開く",
   "api_reference": "API リファレンス",
   "component_props_hook_signatures_defaults_and_rendering": "コンポーネントの props、フックの使い方、デフォルト値、レンダリングの動作を確認できます。",
-  "shares_one_light_with_descendant_surfaces_without": "DOM 要素を追加せずに、子孫の Edge.Surface でライトを共有します。Edge.Provider を入れ子にすると、独立したライトを作れます。",
+  "shares_one_light_with_descendant_surfaces_without": "子孫のサーフェスで光源を共有します。既定では DOM を追加せず、discover を有効にすると div の検出境界を追加します。入れ子の Provider は独立した光源を作りますが、自動検出の所有権は最も近い検出境界に従います。",
   "edge_provider_signature": "Edge.Provider のシグネチャ",
   "edge_surface_signature": "Edge.Surface のシグネチャ",
   "surface_ownership": "Edge.Provider の内側で使う",
@@ -292,5 +292,8 @@
   "ssr_styles": "SSR と CSP",
   "optional_css_import": "CSS を明示的に読み込む場合",
   "styles_nonce_description": "style 要素に渡すリクエストごとの nonce です。サーバーとハイドレーションで同じ値を使います。CSP が nonce 付きのインラインスタイル要素のみを許可する場合に必要です。",
-  "styles_usage": "SSR ドキュメントごとに、アプリのスタイルより前に一度レンダリングしてください。React はサーフェスの接続時にこのスタイルを再利用します。Edge を使う間はこのコンポーネントを維持し、CSP で必要な場合は nonce を渡します。このコンポーネントも明示的な CSS インポートもない場合、サーフェスの接続時にクライアントでデフォルトの CSS を追加します。"
+  "styles_usage": "SSR ドキュメントごとに、アプリのスタイルより前に一度レンダリングしてください。React はサーフェスの接続時にこのスタイルを再利用します。Edge を使う間はこのコンポーネントを維持し、CSP で必要な場合は nonce を渡します。このコンポーネントも明示的な CSS インポートもない場合、サーフェスの接続時にクライアントでデフォルトの CSS を追加します。",
+  "discovery_option": "自動接続を有効にします。div 境界を追加します。既定値は false です。",
+  "discovery_surface_options": "自動検出したサーフェスだけに適用する外観設定です。既定値は空のオブジェクトです。",
+  "discovery_usage": "discover を有効にして、既存のコンポーネントに Edge.surface を展開します。コンポーネントは data 属性を実際の DOM に渡す必要があります。最も近い検出境界が所有し、境界外のポータルは検出しません。Edge.Surface と useSurface の明示的な接続が優先されます。div を追加し、ハイドレーション後に接続します。SSR では Edge.Styles を含めてください。CSS ツール用のアダプターは不要ですが、疑似要素、クリッピング、重なり順は競合する場合があります。"
 }

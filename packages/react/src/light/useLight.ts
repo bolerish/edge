@@ -1,3 +1,4 @@
+import { claimExplicitSurface } from '../surface/ownership.js';
 import { useEffect, useRef } from 'react';
 import {
   createLight,
@@ -58,18 +59,37 @@ export function getLightController(light: Light): LightController {
 }
 
 /** Register first so rejected hosts never acquire styles or a document lifetime. */
-export function registerLightSurface(light: Light, element: HTMLElement, edgeStyle: EdgeStyle) {
+export function registerLightSurface(
+  light: Light,
+  element: HTMLElement,
+  edgeStyle: EdgeStyle,
+  automatic = false,
+) {
   const state = light[lightBrand];
-  const registration = getLightController(light).register(element, edgeStyle);
+  const release = automatic ? undefined : claimExplicitSurface(element);
+  let registration;
+  try {
+    registration = getLightController(light).register(element, edgeStyle);
+  } catch (error) {
+    release?.();
+    throw error;
+  }
   try {
     ensureStyles(element.ownerDocument);
     state.document = element.ownerDocument;
     if (state.active && !state.stop) state.stop = state.core.mount(state.document);
   } catch (error) {
     registration.destroy();
+    release?.();
     throw error;
   }
-  return registration;
+  return {
+    update: registration.update,
+    destroy() {
+      registration.destroy();
+      release?.();
+    },
+  };
 }
 
 export function isLight(value: unknown): value is Light {

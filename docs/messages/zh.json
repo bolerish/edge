@@ -32,7 +32,7 @@
   "open_navigation": "打开导航",
   "api_reference": "API 参考",
   "component_props_hook_signatures_defaults_and_rendering": "查看组件 props、Hook 用法、默认值和渲染行为。",
-  "shares_one_light_with_descendant_surfaces_without": "让后代 Edge.Surface 共享同一光照，不添加额外的 DOM 元素。嵌套的 Edge.Provider 会创建独立光照。",
+  "shares_one_light_with_descendant_surfaces_without": "让后代表面共享一个光源。默认不添加 DOM；discover 会添加 div 探索边界。嵌套 Provider 创建独立光源，但自动发现的归属遵循最近的发现边界。",
   "edge_provider_signature": "Edge.Provider 签名",
   "edge_surface_signature": "Edge.Surface 签名",
   "surface_ownership": "在 Edge.Provider 内使用",
@@ -292,5 +292,8 @@
   "ssr_styles": "SSR 和 CSP",
   "optional_css_import": "显式导入 CSS（可选）",
   "styles_nonce_description": "传给 style 元素的可选请求级 nonce。请在服务端和水合时使用相同值。如果 CSP 只允许带 nonce 的内联样式元素，则必须提供。",
-  "styles_usage": "请为每个 SSR 文档在应用样式之前渲染一次。React 会在连接表面时复用此样式。在使用 Edge 期间请保留此组件，并在 CSP 要求时传入 nonce。如果没有此组件或显式 CSS 导入，则会在连接表面时由客户端添加默认 CSS。"
+  "styles_usage": "请为每个 SSR 文档在应用样式之前渲染一次。React 会在连接表面时复用此样式。在使用 Edge 期间请保留此组件，并在 CSP 要求时传入 nonce。如果没有此组件或显式 CSS 导入，则会在连接表面时由客户端添加默认 CSS。",
+  "discovery_option": "启用自动连接。会添加 div 边界；默认值为 false。",
+  "discovery_surface_options": "仅用于自动发现表面的外观选项。默认为空对象。",
+  "discovery_usage": "启用 discover 后，将 Edge.surface 展开到现有组件。组件必须将 data 属性传递给实际 DOM。最近的发现边界拥有该表面；不会发现边界外的门户。Edge.Surface 和 useSurface 的显式连接优先。此模式添加 div，并在水合后连接；SSR 请包含 Edge.Styles。无需为 CSS 工具提供适配器，但伪元素、裁剪和层叠仍可能冲突。"
 }

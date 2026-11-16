@@ -32,7 +32,7 @@
   "open_navigation": "Abrir navegación",
   "api_reference": "Referencia de la API",
   "component_props_hook_signatures_defaults_and_rendering": "Consulta las props de los componentes, los hooks, los valores predeterminados y el comportamiento de renderizado.",
-  "shares_one_light_with_descendant_surfaces_without": "Permite que los Edge.Surface descendientes compartan una luz, sin añadir elementos DOM. Cada Edge.Provider anidado crea una luz independiente.",
+  "shares_one_light_with_descendant_surfaces_without": "Comparte una luz entre superficies descendientes. No añade DOM por defecto; discover añade un límite div. Cada Provider anidado crea una luz independiente, mientras que la detección sigue el límite de detección más cercano.",
   "edge_provider_signature": "Firma de Edge.Provider",
   "edge_surface_signature": "Firma de Edge.Surface",
   "surface_ownership": "Usar dentro de Edge.Provider",
@@ -292,5 +292,8 @@
   "ssr_styles": "SSR y CSP",
   "optional_css_import": "Importación de CSS opcional",
   "styles_nonce_description": "Nonce opcional de la solicitud para el elemento style. Usa el mismo valor en el servidor y durante la hidratación. Es necesario si la CSP solo permite estilos en línea con nonce.",
-  "styles_usage": "Renderízalo una vez por documento SSR, antes de los estilos de la aplicación. React reutiliza esta hoja de estilos al conectar superficies. Mantén el componente montado mientras uses Edge y pasa un nonce si la CSP lo requiere. Sin este componente ni una importación explícita de CSS, el CSS predeterminado se añade en el cliente al conectar una superficie."
+  "styles_usage": "Renderízalo una vez por documento SSR, antes de los estilos de la aplicación. React reutiliza esta hoja de estilos al conectar superficies. Mantén el componente montado mientras uses Edge y pasa un nonce si la CSP lo requiere. Sin este componente ni una importación explícita de CSS, el CSS predeterminado se añade en el cliente al conectar una superficie.",
+  "discovery_option": "Activa las conexiones automáticas. Añade un límite div; el valor predeterminado es false.",
+  "discovery_surface_options": "Opciones visuales solo para superficies detectadas. El valor predeterminado es un objeto vacío.",
+  "discovery_usage": "Con discover, propaga Edge.surface a los componentes existentes. Deben pasar los atributos data al elemento DOM. El límite de detección más cercano es el propietario; los portales externos no se detectan. Las conexiones explícitas de Edge.Surface y useSurface tienen prioridad. Se añade un div y la conexión ocurre después de la hidratación; incluye Edge.Styles para SSR. No se necesitan adaptadores CSS, pero pueden existir conflictos con pseudoelementos, recorte y apilamiento."
 }

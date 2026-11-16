@@ -62,6 +62,15 @@ export const apiReference: DocPage = {
             />
             {apiTable('Edge.Provider props', providerPropRows)}
             <P {...stylex.props(stylex.defaultMarker())} xstyle={contentStyles.paragraph}>
+              {m.discovery_usage()}
+            </P>
+            <CodeBlock
+              label="Edge.surface"
+              code={
+                '<Edge.Provider discover surfaceOptions={{ edgeStyle: "raised" }}>\n  <button {...Edge.surface}>Save</button>\n</Edge.Provider>'
+              }
+            />
+            <P {...stylex.props(stylex.defaultMarker())} xstyle={contentStyles.paragraph}>
               {inlineMessage(m.provider_input(), {
                 part0: <code {...stylex.props(contentStyles.inlineCode)}>{'staticDirection'}</code>,
                 part1: <code {...stylex.props(contentStyles.inlineCode)}>{'motion="system"'}</code>,

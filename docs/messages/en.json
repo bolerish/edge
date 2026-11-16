@@ -32,7 +32,7 @@
   "open_navigation": "Open navigation",
   "api_reference": "API reference",
   "component_props_hook_signatures_defaults_and_rendering": "Component props, hooks, defaults and rendering behavior.",
-  "shares_one_light_with_descendant_surfaces_without": "Lets descendant Edge.Surface elements share one light without adding DOM elements. Each nested Edge.Provider creates an independent light.",
+  "shares_one_light_with_descendant_surfaces_without": "Shares one light with descendant surfaces. By default it adds no DOM; discover adds a div boundary for marked DOM descendants. Each nested Provider creates an independent light, while discovery ownership follows the nearest discovery boundary.",
   "edge_provider_signature": "Edge.Provider signature",
   "edge_surface_signature": "Edge.Surface signature",
   "surface_ownership": "Use Edge.Surface inside Edge.Provider",
@@ -292,5 +292,8 @@
   "ssr_styles": "SSR and CSP",
   "optional_css_import": "Optional CSS import",
   "styles_nonce_description": "Optional request nonce for the style element. Use the same value on the server and during hydration. Required when your CSP permits inline style elements only with a nonce.",
-  "styles_usage": "Render once per SSR document, before application styles. React reuses this stylesheet when surfaces connect. Keep this component mounted while Edge is in use; use nonce when your CSP requires it. Without it or an explicit CSS import, the default CSS is added on the client when a surface connects."
+  "styles_usage": "Render once per SSR document, before application styles. React reuses this stylesheet when surfaces connect. Keep this component mounted while Edge is in use; use nonce when your CSP requires it. Without it or an explicit CSS import, the default CSS is added on the client when a surface connects.",
+  "discovery_option": "Opt in to automatic connections. Adds a div boundary; defaults to false.",
+  "discovery_surface_options": "Appearance options for discovered surfaces only. Defaults to an empty object.",
+  "discovery_usage": "With discover, spread Edge.surface onto existing components. They must forward data attributes to their DOM host. The nearest discovery boundary owns each marked host; portals outside that boundary are not discovered. Explicit Edge.Surface and useSurface connections take priority. Discovery adds a div and connects after hydration; include Edge.Styles for SSR. CSS tools need no adapter, but existing pseudo-elements, clipping and stacking can still conflict."
 }

@@ -114,6 +114,20 @@ const surfaceOptions = {
 } satisfies OptionDocs<SurfaceOptions>;
 
 const providerOwnProps = {
+  discover: {
+    type: 'boolean',
+    defaultValue: 'false',
+    get description() {
+      return m.discovery_option();
+    },
+  },
+  surfaceOptions: {
+    type: 'SurfaceOptions',
+    defaultValue: '{}',
+    get description() {
+      return m.discovery_surface_options();
+    },
+  },
   children: {
     type: 'ReactNode',
     defaultValue: 'Required',

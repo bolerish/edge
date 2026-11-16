@@ -32,7 +32,7 @@
   "open_navigation": "탐색 메뉴 열기",
   "api_reference": "API 레퍼런스",
   "component_props_hook_signatures_defaults_and_rendering": "컴포넌트의 props, 훅 사용법, 기본값과 렌더링 동작을 확인하세요.",
-  "shares_one_light_with_descendant_surfaces_without": "추가 DOM 요소 없이 하위 Edge.Surface가 같은 조명을 공유하도록 해요. 중첩된 Edge.Provider는 독립적인 조명을 만들어요.",
+  "shares_one_light_with_descendant_surfaces_without": "하위 표면이 하나의 빛을 공유합니다. 기본적으로 DOM을 추가하지 않으며 discover를 켜면 표식이 있는 하위 DOM을 탐색하는 div 경계를 추가합니다. 중첩 Provider는 독립적인 빛을 만들지만 자동 연결의 소속은 가장 가까운 탐색 경계를 따릅니다.",
   "edge_provider_signature": "Edge.Provider 시그니처",
   "edge_surface_signature": "Edge.Surface 시그니처",
   "surface_ownership": "Edge.Provider 안에서 사용하기",
@@ -292,5 +292,8 @@
   "ssr_styles": "SSR과 CSP",
   "optional_css_import": "CSS 직접 불러오기(선택 사항)",
   "styles_nonce_description": "스타일 요소에 전달할 요청별 nonce예요. 서버와 하이드레이션에서 같은 값을 사용하세요. CSP가 nonce를 가진 인라인 스타일 요소만 허용한다면 필요해요.",
-  "styles_usage": "SSR 문서마다 애플리케이션 스타일 앞에 한 번 렌더링하세요. React는 서피스를 연결할 때 이 스타일을 재사용해요. Edge를 사용하는 동안 이 컴포넌트를 유지하고, CSP에서 요구하면 nonce를 전달하세요. 이 컴포넌트나 명시적인 CSS 불러오기가 없으면 서피스를 연결할 때 클라이언트에서 기본 CSS를 추가해요."
+  "styles_usage": "SSR 문서마다 애플리케이션 스타일 앞에 한 번 렌더링하세요. React는 서피스를 연결할 때 이 스타일을 재사용해요. Edge를 사용하는 동안 이 컴포넌트를 유지하고, CSP에서 요구하면 nonce를 전달하세요. 이 컴포넌트나 명시적인 CSS 불러오기가 없으면 서피스를 연결할 때 클라이언트에서 기본 CSS를 추가해요.",
+  "discovery_option": "자동 연결을 켭니다. div 경계가 추가되며 기본값은 false입니다.",
+  "discovery_surface_options": "자동 연결된 표면에만 적용할 외형 옵션입니다. 기본값은 빈 객체입니다.",
+  "discovery_usage": "discover를 켜고 기존 컴포넌트에 Edge.surface를 펼쳐 전달하세요. 컴포넌트는 data 속성을 실제 DOM에 전달해야 합니다. 가장 가까운 탐색 경계가 표면을 소유하며 경계 밖의 포털은 탐색하지 않습니다. Edge.Surface와 useSurface의 명시적 연결이 우선합니다. 탐색은 div를 추가하고 수화 이후 연결합니다. SSR에서는 Edge.Styles를 포함하세요. CSS 도구별 어댑터는 필요 없지만 기존 의사 요소, 잘림, 쌓임 순서는 충돌할 수 있습니다."
 }
