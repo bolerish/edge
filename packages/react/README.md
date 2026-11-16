@@ -1,6 +1,6 @@
 # @bolerish/edge
 
-A little more alive. Connect your React components to one shared directional light.
+Connect your React components to one shared directional light.
 
 ## Quick start
 
@@ -25,7 +25,7 @@ export function Area() {
 }
 ```
 
-React prepares the default styles automatically when a surface connects. For SSR, render `<Edge.Styles />` once before application styles; pass your request nonce with `<Edge.Styles nonce={nonce} />` when CSP requires it. Keep the same nonce during hydration. Existing `@bolerish/edge/style.css` imports remain supported. Only marked surfaces respond; your colors, layout and interactions stay yours.
+React prepares the default styles automatically when a surface connects. For SSR, render `<Edge.Styles />` once before application styles; pass your request nonce with `<Edge.Styles nonce={nonce} />` when CSP requires it. Keep the same nonce during hydration. Existing `@bolerish/edge/style.css` imports remain supported. Only marked surfaces respond. Existing colors, layout and interactions are preserved.
 
 ## Documentation
 
