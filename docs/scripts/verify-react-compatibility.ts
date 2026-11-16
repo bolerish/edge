@@ -102,7 +102,9 @@ const versions = [
   { react: '19.0.0', types: '19.0.0', domTypes: '19.0.0' },
   { react: '19.3.1', types: '19.3.0', domTypes: '19.3.0' },
 ];
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  executablePath: process.env.EDGE_CHROMIUM_EXECUTABLE || undefined,
+});
 try {
   for (const version of versions) {
     const consumer = await mkdtemp(resolve(tmpdir(), 'edge-react-compat-'));
@@ -245,6 +247,11 @@ try {
     const site = resolve(consumer, 'dist');
     const server = createServer(async (request, response) => {
       const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+      // Compatibility pages have no favicon; regular Chrome still requests one.
+      if (path === '/favicon.ico') {
+        response.writeHead(204).end();
+        return;
+      }
       try {
         if (path === '/csp.html')
           response.setHeader(
