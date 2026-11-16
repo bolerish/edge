@@ -1,6 +1,6 @@
 {
-  "a_little_more_alive": "Un poco más de vida.",
-  "subtle_highlights_that_follow_your_pointer_your": "Reflejos sutiles que siguen al puntero. Tus componentes conservan sus colores e interacciones.",
+  "a_little_more_alive": "Reflejos direccionales para tu UI.",
+  "subtle_highlights_that_follow_your_pointer_your": "Los reflejos siguen al puntero y conservan los colores y las interacciones de los componentes.",
   "get_started": "Comenzar ",
   "dashboard": "Panel de control",
   "built_with_bolerish_ui_move_your_pointer": "Creado con <part0/>. Mueve el puntero para explorar los bordes.",
@@ -74,7 +74,7 @@
   "another_example_card": "Otra tarjeta de ejemplo",
   "one_light_your_components": "Una luz, tus componentes",
   "introduction": "Introducción",
-  "subtle_highlights_for_your_ui_with_your": "Reflejos sutiles para tu UI que conservan los colores, el diseño y las interacciones existentes.",
+  "subtle_highlights_for_your_ui_with_your": "Añade reflejos a tu UI conservando los colores, el diseño y las interacciones existentes.",
   "group_elements_under_one_shared_light_and": "Agrupa los elementos que deban responder a una misma luz y elige cuáles mostrarán el reflejo. Usa otra luz para las áreas que deban responder por separado.",
   "start_using_edge": "Empezar con Edge",
   "usage": "Uso",

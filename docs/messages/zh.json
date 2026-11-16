@@ -1,6 +1,6 @@
 {
-  "a_little_more_alive": "让界面更有活力。",
-  "subtle_highlights_that_follow_your_pointer_your": "随指针移动的柔和高光，保留组件原有的颜色和交互。",
+  "a_little_more_alive": "为 UI 添加方向性高光。",
+  "subtle_highlights_that_follow_your_pointer_your": "高光随指针移动，保留组件原有的颜色和交互。",
   "get_started": "开始使用 ",
   "dashboard": "控制面板",
   "built_with_bolerish_ui_move_your_pointer": "使用 <part0/> 构建。移动指针，查看边缘的变化。",
@@ -74,7 +74,7 @@
   "another_example_card": "另一张示例卡片",
   "one_light_your_components": "共享光照，保留原有组件",
   "introduction": "简介",
-  "subtle_highlights_for_your_ui_with_your": "为 UI 添加柔和高光，保留原有颜色、布局和交互。",
+  "subtle_highlights_for_your_ui_with_your": "为 UI 添加高光，保留原有颜色、布局和交互。",
   "group_elements_under_one_shared_light_and": "将需要响应同一光照的元素分组，再选择其中显示高光的表面。需要独立响应的区域可以使用单独的光照。",
   "start_using_edge": "开始使用 Edge",
   "usage": "用法",

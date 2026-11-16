@@ -1,6 +1,6 @@
 {
-  "a_little_more_alive": "UI に、少しの躍動感を。",
-  "subtle_highlights_that_follow_your_pointer_your": "ポインターに追従する控えめなハイライト。コンポーネントの色や操作はそのままです。",
+  "a_little_more_alive": "UI に方向のあるハイライトを追加します。",
+  "subtle_highlights_that_follow_your_pointer_your": "ポインターに合わせてハイライトが動きます。コンポーネントの色や操作は維持されます。",
   "get_started": "はじめる ",
   "dashboard": "ダッシュボード",
   "built_with_bolerish_ui_move_your_pointer": "<part0/> で構築。ポインターを動かして、境界の変化を確認できます。",
@@ -74,7 +74,7 @@
   "another_example_card": "もう 1 つのサンプルカード",
   "one_light_your_components": "既存のコンポーネントでライトを共有する",
   "introduction": "はじめに",
-  "subtle_highlights_for_your_ui_with_your": "既存の色、レイアウト、操作を保ちながら、UI に控えめなハイライトを加えます。",
+  "subtle_highlights_for_your_ui_with_your": "既存の色、レイアウト、操作を保ちながら、UI にハイライトを追加します。",
   "group_elements_under_one_shared_light_and": "同じライトに反応させる要素をまとめ、その中でハイライトを表示するサーフェスを選びます。独立して反応させたい領域には別のライトを用意します。",
   "start_using_edge": "Edge を使い始める",
   "usage": "使い方",
