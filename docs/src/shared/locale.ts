@@ -2,6 +2,14 @@ import { m } from '../paraglide/messages.js';
 import { getLocale, locales, type Locale } from '../paraglide/runtime.js';
 export { locales, type Locale };
 
+export const localeNames: Record<Locale, string> = {
+  en: 'English',
+  ko: '한국어',
+  es: 'Español',
+  zh: '简体中文',
+  ja: '日本語',
+};
+
 export function localeFromPath(path: string): Locale {
   const segment = path.split('/')[1];
   return locales.find((locale) => locale !== 'en' && locale === segment) ?? 'en';

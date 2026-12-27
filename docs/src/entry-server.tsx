@@ -1,7 +1,7 @@
 import { renderAgentDocuments as renderLocaleAgentDocuments } from './agent-documents.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { overwriteServerAsyncLocalStorage, type Locale } from './paraglide/runtime.js';
-import { localeFromPath, localePath, locales } from './shared/locale.js';
+import { localeFromPath, localeNames, localePath, locales } from './shared/locale.js';
 const localeStorage = new AsyncLocalStorage<{ locale?: Locale; origin?: string }>();
 overwriteServerAsyncLocalStorage(localeStorage);
 import * as stylex from '@stylexjs/stylex';
@@ -15,7 +15,12 @@ import {
   publicPaths,
   titleFor as routeTitleFor,
 } from './docs/_shared/routes.js';
-export { publicPaths, getPagePath };
+export { publicPaths, getPagePath, localeFromPath, localeNames };
+// The full fonts are in docs/fonts. The build replaces these URLs with subsets named by content.
+export const cjkFonts: Partial<Record<Locale, { family: string; file: string }>> = {
+  ko: { family: 'LINE Seed KR', file: 'line-seed-kr' },
+  ja: { family: 'LINE Seed JP', file: 'line-seed-jp' },
+};
 export function titleFor(path: string) {
   return localeStorage.run(
     { locale: localeFromPath(path), origin: 'https://edge.bolerish.com' },
@@ -66,8 +71,8 @@ function renderLocalizedDocument(template: string, path: string) {
   const fontNames = ['line-seed-en'];
   const locale = localeFromPath(path);
   if (locale === 'es') fontNames.push('edge-latin-supplement');
-  if (locale === 'ko') fontNames.push('line-seed-kr');
-  if (locale === 'ja') fontNames.push('line-seed-jp');
+  const cjkFont = cjkFonts[locale];
+  if (cjkFont) fontNames.push(cjkFont.file);
   const fonts = fontNames
     .flatMap((name) =>
       ['regular', 'bold'].map(
@@ -76,12 +81,24 @@ function renderLocalizedDocument(template: string, path: string) {
       ),
     )
     .join('');
+  // HTML is always revalidated, so a cached stylesheet cannot point at an outdated subset.
+  const cjkFontFaces = cjkFont
+    ? `<style>${[
+        ['regular', 400],
+        ['bold', 700],
+      ]
+        .map(
+          ([name, weight]) =>
+            `@font-face{font-family:'${cjkFont.family}';src:url('/fonts/${cjkFont.file}-${name}.woff2') format('woff2');font-weight:${weight};font-style:normal;font-display:optional}`,
+        )
+        .join('')}</style>`
+    : '';
   return template
     .replace(
       'lang="en"',
       `lang="${localeFromPath(path) === 'zh' ? 'zh-Hans' : localeFromPath(path)}"`,
     )
-    .replace('<head>', `<head>${fonts}`)
+    .replace('<head>', `<head>${fonts}${cjkFontFaces}`)
     .replace('<html ', `<html class="${stylex.props(documentStyles.html).className}" `)
     .replace('<body>', `<body class="${stylex.props(documentStyles.body).className}">`)
     .replace(

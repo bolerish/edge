@@ -25,6 +25,7 @@ catalog:
   '@axe-core/playwright': 4.14.0
   prism-react-renderer: 2.4.1
   prismjs: 1.30.0
+  subset-font: 2.10.0
   '@types/prismjs': 1.26.6
 
 catalogs:

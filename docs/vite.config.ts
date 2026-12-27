@@ -28,6 +28,11 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use(async (request, response, next) => {
           const path = new URL(request.url ?? '/', 'http://localhost').pathname;
+          // Development serves the full CJK fonts; only the build makes subsets.
+          if (/^\/fonts\/line-seed-(kr|jp)-(regular|bold)\.woff2$/.test(path)) {
+            response.setHeader('Content-Type', 'font/woff2');
+            return response.end(readFileSync(new URL(`.${path}`, import.meta.url)));
+          }
           if (
             !['GET', 'HEAD'].includes(request.method ?? '') ||
             !(
