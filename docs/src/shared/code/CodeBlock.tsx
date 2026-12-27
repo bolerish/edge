@@ -17,14 +17,12 @@ const codeTheme = { plain: {}, styles: [] };
 export function CodeBlock({
   code,
   label = 'Example',
-  hideLabel = false,
   language = 'tsx',
   compact = false,
   scrollable = false,
 }: {
   code: string;
   label?: string;
-  hideLabel?: boolean;
   language?: 'tsx' | 'bash' | 'css' | 'text';
   compact?: boolean;
   scrollable?: boolean;
@@ -45,7 +43,7 @@ export function CodeBlock({
       xstyle={[styles.codeBlock, compact && styles.compact, stylex.defaultMarker()]}
     >
       <div {...stylex.props(styles.codeToolbar)}>
-        <span {...stylex.props(hideLabel && styles.visuallyHidden)}>{label}</span>
+        <span>{label}</span>
         <Button size="sm" variant="ghost" aria-label={m.copy_label({ label })} onClick={copy}>
           {status === 'copied' ? m.copied() : m.copy()}
         </Button>
@@ -134,10 +132,7 @@ const styles = stylex.create({
     overflow: 'auto',
     lineHeight: '1.8',
     tabSize: '4',
-    fontSize: {
-      default: '14px',
-      '@media (max-width: 760px)': '14px',
-    },
+    fontSize: '14px',
     outline: {
       default: null,
       ':focus-visible': `2px solid ${colorVars.fgPrimary}`,

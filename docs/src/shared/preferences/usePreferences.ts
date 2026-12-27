@@ -93,13 +93,11 @@ function parsePreferences(serialized: string | null): Readonly<SitePreferences> 
       edgeStyle:
         'edgeStyle' in value && value.edgeStyle === 'recessed'
           ? 'recessed'
-          : ('edgeStyle' in value && value.edgeStyle === 'matte') ||
-              ('material' in value && value.material === 'matte')
+          : 'edgeStyle' in value && value.edgeStyle === 'matte'
             ? 'matte'
             : defaults.edgeStyle,
       motion:
-        ('motion' in value && value.motion === 'static') ||
-        ('mode' in value && value.mode === 'static')
+        'motion' in value && value.motion === 'static'
           ? 'static'
           : 'motion' in value && value.motion === 'system'
             ? 'system'
@@ -120,7 +118,6 @@ function parsePreferences(serialized: string | null): Readonly<SitePreferences> 
 }
 
 function parseStaticDirection(value: unknown): SitePreferences['staticDirection'] {
-  if (value === 'fixed') return 315;
   if (value === 0 || value === 90 || value === 180 || value === 270 || value === 315) return value;
   return 'random';
 }

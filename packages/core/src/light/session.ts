@@ -91,9 +91,6 @@ export function createLightSession(
   function invalidateGeometry() {
     if (live) invalidate();
   }
-  function mediaChanged() {
-    clear();
-  }
   function scrolled(event: Event) {
     if (!live) return;
     cancelTouch();
@@ -116,8 +113,8 @@ export function createLightSession(
   target.addEventListener('load', invalidateGeometry, true);
   view.addEventListener('resize', invalidateGeometry, { passive: true });
   view.addEventListener('blur', clear);
-  reduced.addEventListener('change', mediaChanged);
-  fine.addEventListener('change', mediaChanged);
+  reduced.addEventListener('change', clear);
+  fine.addEventListener('change', clear);
   target.fonts?.addEventListener('loadingdone', invalidateGeometry);
   void target.fonts?.ready.then(invalidateGeometry);
   return {
@@ -148,8 +145,8 @@ export function createLightSession(
       target.removeEventListener('load', invalidateGeometry, true);
       view.removeEventListener('resize', invalidateGeometry);
       view.removeEventListener('blur', clear);
-      reduced.removeEventListener('change', mediaChanged);
-      fine.removeEventListener('change', mediaChanged);
+      reduced.removeEventListener('change', clear);
+      fine.removeEventListener('change', clear);
       target.fonts?.removeEventListener('loadingdone', invalidateGeometry);
     },
   };

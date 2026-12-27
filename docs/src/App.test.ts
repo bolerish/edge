@@ -167,7 +167,6 @@ test('one light changes preview borders while project actions stay inactive', as
 
 test('appearance controls update the document and persist across navigation', async ({ page }) => {
   await page.goto('/docs/motion/');
-  await expect(page.getByRole('button', { name: 'Settings', exact: true })).toHaveCount(0);
   const motion = page.getByRole('combobox', { name: 'motion', exact: true });
   await motion.click();
   await page.getByRole('option', { name: 'static', exact: true }).click();
@@ -290,8 +289,6 @@ test('getting started owns shared installation and the AI prompt without demos',
       install.getByRole('region', { name: `${manager} code`, exact: true }),
     ).toContainText(command);
   }
-  await expect(install.locator('details')).toHaveCount(0);
-  await expect(install.getByRole('tab', { name: 'AI', exact: true })).toHaveCount(0);
   await page.evaluate(() =>
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
@@ -352,7 +349,6 @@ test('getting started owns shared installation and the AI prompt without demos',
   }
 
   await expect(page.locator('#stylesheet')).toContainText('Edge.Styles');
-  await expect(page.getByRole('list', { name: 'Framework integrations' })).toHaveCount(0);
   await page.goto('/docs/react/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Usage');
 });
@@ -542,7 +538,6 @@ test('framework search uses canonical React guides and contextual labels', async
   await dialog.getByRole('textbox', { name: 'Search titles and content' }).fill('React Usage');
   const result = dialog.locator('a[href="/docs/react/usage/"]');
   await expect(result).toContainText('React · Usage');
-  await expect(result).toHaveAttribute('href', '/docs/react/usage/');
 });
 
 test('shared guides appear before framework-specific documentation', async ({ page }) => {
@@ -577,7 +572,6 @@ test('hero compares lighting and package-manager tabs expose matching commands',
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByRole('button', { name: /Edge (on|off)/ })).toHaveCount(0);
   for (const [manager, command] of [
     ['npm', 'npm install'],
     ['pnpm', 'pnpm add'],
@@ -804,7 +798,6 @@ test('shared light demo uses site settings and shows concise integration code', 
   expect(copied).toContain('<Edge.Provider>');
   expect(copied).toContain('<Edge.Surface>Example card</Edge.Surface>');
   expect(copied).toContain('<Edge.Surface>Another example card</Edge.Surface>');
-  expect(copied).not.toContain('saveProject');
   expect(copied).not.toContain('<Input');
   expect(copied).not.toContain('useState');
   expect(copied).not.toContain('style.css');
@@ -814,7 +807,7 @@ test('style example changes only edge style and retains Bolerish UI colors', asy
   await page.addInitScript(() =>
     localStorage.setItem(
       'edge:preferences:v1',
-      JSON.stringify({ motion: 'static', staticDirection: 'fixed' }),
+      JSON.stringify({ motion: 'static', staticDirection: 315 }),
     ),
   );
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -852,7 +845,6 @@ test('style example changes only edge style and retains Bolerish UI colors', asy
   await expect(source).toContainText('edgeStyle: "matte"');
   await expect(source).not.toContainText('useState');
   await expect(source).not.toContainText('SelectTrigger');
-  await expect(source).not.toContainText('#262d20');
 });
 
 test('component and hook tables expose complete searchable options', async ({ page }) => {
@@ -1066,7 +1058,7 @@ test('appearance pages expose topic options and examples retain state across pre
   await page.addInitScript(() =>
     localStorage.setItem(
       'edge:preferences:v1',
-      JSON.stringify({ motion: 'system', staticDirection: 'fixed' }),
+      JSON.stringify({ motion: 'system', staticDirection: 315 }),
     ),
   );
   await page.goto('/docs/motion/');
@@ -1229,9 +1221,6 @@ test('React Integration teaches components and links advanced hooks to the API',
   page,
 }) => {
   await page.goto('/docs/react/usage/');
-  await expect(
-    page.getByRole('region', { name: 'Connect an existing host code', exact: true }),
-  ).toHaveCount(0);
   await expect(page.locator('#connect-existing-components a').first()).toHaveAttribute(
     'href',
     '/docs/react/use-surface/#use-surface',

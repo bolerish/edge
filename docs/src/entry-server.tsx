@@ -34,12 +34,6 @@ export function renderAgentDocuments(version: string) {
   return output;
 }
 export { pages, learningPath } from './docs/_shared/page-registry.js';
-export function render(path: string) {
-  return localeStorage.run(
-    { locale: localeFromPath(path), origin: 'https://edge.bolerish.com' },
-    () => renderPage(path),
-  );
-}
 function renderPage(path: string) {
   return {
     path: normalizePath(path),
@@ -55,7 +49,7 @@ export function renderDocument(template: string, path: string) {
   );
 }
 function renderLocalizedDocument(template: string, path: string) {
-  const page = render(path);
+  const page = renderPage(path);
   const title = escapeHtml(page.title);
   const url = escapeHtml(new URL(page.path, 'https://edge.bolerish.com').href);
   const document = findPage(page.path);
