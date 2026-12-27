@@ -89,10 +89,7 @@ const surface = useSurface(light, { edgeStyle: __EDGE_STYLE__ });
 const styles = stylex.create({
   appearanceControls: {
     display: 'grid',
-    gridTemplateColumns: {
-      default: 'minmax(0, 1fr)',
-      '@media (max-width: 480px)': 'minmax(0, 1fr)',
-    },
+    gridTemplateColumns: 'minmax(0, 1fr)',
     gap: '16px',
     marginBlockEnd: '24px',
   },

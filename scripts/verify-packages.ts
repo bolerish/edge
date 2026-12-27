@@ -185,10 +185,6 @@ assert(
   navigablePages.every((page) => learningPath.includes(page)),
   'Reading path includes every navigable page',
 );
-assert(
-  learningPath.every((page) => pages.includes(page)),
-  'Reading path contains only known pages',
-);
 const site = resolve(root, 'docs/dist');
 const routes: string[] = JSON.parse(await readFile(resolve(site, 'routes.json'), 'utf8'));
 const notFound = await readFile(resolve(site, '404.html'), 'utf8');

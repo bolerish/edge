@@ -130,70 +130,66 @@ export function DocumentLayout({
   );
   return (
     <SurfaceLightContext value={light}>
-      {
-        <div
-          id="mobile-navigation"
-          {...stylex.props(styles.mobileNavigation, open && styles.mobileOpen)}
-          hidden={!open}
-        >
-          {nav}
-        </div>
-      }
+      <div
+        id="mobile-navigation"
+        {...stylex.props(styles.mobileNavigation, open && styles.mobileOpen)}
+        hidden={!open}
+      >
+        {nav}
+      </div>
       <div {...stylex.props(styles.siteLayout, !toc.length && styles.wideContent)}>
         <aside className={`sidebar ${stylex.props(styles.sidebar).className}`}>{nav}</aside>
         <main id="content" tabIndex={-1} {...stylex.props(styles.siteContent)}>
           {page ? (
-            <>
-              <article className="document">
-                <Heading level={1} size="page" xstyle={styles.documentTitle}>
-                  {page.title}
-                </Heading>
-                <Paragraph variant="description" xstyle={styles.documentDescription}>
-                  {page.description}
-                </Paragraph>
-                {page.sections.map((section) => (
-                  <section key={section.id} id={section.id} {...stylex.props(styles.docSection)}>
-                    <Heading level={2} size="section" xstyle={styles.sectionTitle}>
-                      {section.title}
-                    </Heading>
-                    {section.content}
-                  </section>
-                ))}
-                <nav
-                  className={`reading-navigation ${stylex.props(styles.readingNavigation).className}`}
-                  aria-label={m.continue_reading()}
-                >
-                  {previous ? (
-                    <LightingSurface
-                      as="a"
-                      href={getPagePath(previous)}
-                      rel="prev"
-                      {...stylex.props(documentStyles.link, styles.readingLink)}
-                    >
-                      <small {...stylex.props(styles.readingLabel)}>{m.previous()}</small>
-                      <span>{previous.title}</span>
-                    </LightingSurface>
-                  ) : (
-                    <span />
-                  )}
-                  {next ? (
-                    <LightingSurface
-                      as="a"
-                      href={getPagePath(next)}
-                      rel="next"
-                      {...stylex.props(documentStyles.link, styles.readingLink, styles.nextLink)}
-                    >
-                      <small {...stylex.props(styles.readingLabel)}>{m.next()}</small>
-                      <span>{next.title}</span>
-                    </LightingSurface>
-                  ) : null}
-                </nav>
-                <footer {...stylex.props(styles.pageFooter)}>
-                  {'bolerish/edge'}
-                  {page.section ? ` · ${sectionLabel(page.section)}` : ''}
-                </footer>
-              </article>
-            </>
+            <article className="document">
+              <Heading level={1} size="page" xstyle={styles.documentTitle}>
+                {page.title}
+              </Heading>
+              <Paragraph variant="description" xstyle={styles.documentDescription}>
+                {page.description}
+              </Paragraph>
+              {page.sections.map((section) => (
+                <section key={section.id} id={section.id} {...stylex.props(styles.docSection)}>
+                  <Heading level={2} size="section" xstyle={styles.sectionTitle}>
+                    {section.title}
+                  </Heading>
+                  {section.content}
+                </section>
+              ))}
+              <nav
+                className={`reading-navigation ${stylex.props(styles.readingNavigation).className}`}
+                aria-label={m.continue_reading()}
+              >
+                {previous ? (
+                  <LightingSurface
+                    as="a"
+                    href={getPagePath(previous)}
+                    rel="prev"
+                    {...stylex.props(documentStyles.link, styles.readingLink)}
+                  >
+                    <small {...stylex.props(styles.readingLabel)}>{m.previous()}</small>
+                    <span>{previous.title}</span>
+                  </LightingSurface>
+                ) : (
+                  <span />
+                )}
+                {next ? (
+                  <LightingSurface
+                    as="a"
+                    href={getPagePath(next)}
+                    rel="next"
+                    {...stylex.props(documentStyles.link, styles.readingLink, styles.nextLink)}
+                  >
+                    <small {...stylex.props(styles.readingLabel)}>{m.next()}</small>
+                    <span>{next.title}</span>
+                  </LightingSurface>
+                ) : null}
+              </nav>
+              <footer {...stylex.props(styles.pageFooter)}>
+                {'bolerish/edge'}
+                {page.section ? ` · ${sectionLabel(page.section)}` : ''}
+              </footer>
+            </article>
           ) : (
             <article className="document">
               <Heading level={1} size="page" xstyle={styles.documentTitle}>
