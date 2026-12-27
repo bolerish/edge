@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'src',
-  fullyParallel: false,
+  // Split long files such as rendering.test.ts across workers; each test uses its own page.
+  fullyParallel: true,
   outputDir: '../.private/playwright',
   reporter: 'list',
   use: {
