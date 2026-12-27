@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Edge, useSurface } from '../index.js';
+import { claimExplicitSurface } from './ownership.js';
 
 beforeEach(() => {
   vi.stubGlobal('requestAnimationFrame', () => 1);
@@ -106,4 +107,69 @@ it('hands a marked host between automatic and explicit ownership', async () => {
   view.rerender(scene(false));
   await act(async () => {});
   expect(element.classList.contains('bolerish-edge-recessed')).toBe(true);
+});
+
+it('scans a scope a fixed number of times when many explicit surfaces unmount together', async () => {
+  const options = { edgeStyle: 'recessed' as const };
+  function Host({ direct }: { direct: boolean }) {
+    const ref = useSurface<HTMLButtonElement>();
+    return (
+      <button {...Edge.surface} ref={direct ? ref : undefined}>
+        kept
+      </button>
+    );
+  }
+  const scene = (explicitCount: number) => (
+    <Edge.Provider discover surfaceOptions={options}>
+      <button {...Edge.surface}>marked</button>
+      <Host direct={explicitCount > 0} />
+      {Array.from({ length: explicitCount }, (_, index) => (
+        <Edge.Surface key={index}>explicit</Edge.Surface>
+      ))}
+    </Edge.Provider>
+  );
+  const view = render(scene(50));
+  await act(async () => {});
+  const marked = view.getByText('marked');
+  const kept = view.getByText('kept');
+  const scan = vi.spyOn(marked.closest('[data-edge-scope]')!, 'querySelectorAll');
+
+  // The second round proves that a finished reconcile lets the next one queue.
+  for (let round = 0; round < 2; round++) {
+    view.rerender(scene(50));
+    await act(async () => {});
+    expect(kept.classList.contains('bolerish-edge-recessed')).toBe(false);
+    scan.mockClear();
+    view.rerender(scene(0));
+    await act(async () => {});
+    // One scan for the released surfaces and one for the DOM mutation.
+    expect(scan.mock.calls.length).toBeLessThanOrEqual(2);
+    expect(marked.classList.contains('bolerish-edge-recessed')).toBe(true);
+    expect(kept.classList.contains('bolerish-edge-recessed')).toBe(true);
+  }
+});
+
+it('reconciles again when ownership changes during a reconcile', async () => {
+  const view = render(
+    <Edge.Provider discover>
+      <button {...Edge.surface}>first</button>
+      <button {...Edge.surface}>second</button>
+    </Edge.Provider>,
+  );
+  const first = view.getByText('first');
+  const second = view.getByText('second');
+  const releaseFirst = claimExplicitSurface(first);
+  const releaseSecond = claimExplicitSurface(second);
+  expect(first.classList.contains('bolerish-edge')).toBe(false);
+
+  // The scan has already skipped the first host when it reaches the second one.
+  const closest = second.closest.bind(second);
+  vi.spyOn(second, 'closest').mockImplementation((selector: string) => {
+    releaseFirst();
+    return closest(selector);
+  });
+  releaseSecond();
+  await act(async () => {});
+  expect(first.classList.contains('bolerish-edge')).toBe(true);
+  expect(second.classList.contains('bolerish-edge')).toBe(true);
 });
