@@ -27,7 +27,16 @@ export function AttributeScope({
       bindings.get(element)?.();
       bindings.delete(element);
     }
+    // Many surfaces can release in one commit; one scan covers all of them.
+    let reconcileQueued = false;
+    function queueReconcile() {
+      if (reconcileQueued) return;
+      reconcileQueued = true;
+      queueMicrotask(reconcile);
+    }
     function reconcile() {
+      // Clear first so a change during this scan, or an error, cannot block the next one.
+      reconcileQueued = false;
       if (!active) return;
       const wanted = new Set(
         [...root.querySelectorAll<HTMLElement>('[data-edge-surface]')].filter(
@@ -62,7 +71,7 @@ export function AttributeScope({
         )
           release(element);
       }
-      queueMicrotask(reconcile);
+      queueReconcile();
     });
     observer.observe(root.ownerDocument.body, {
       childList: true,
@@ -70,7 +79,7 @@ export function AttributeScope({
       attributes: true,
       attributeFilter: ['data-edge-surface', boundary],
     });
-    const unsubscribe = observeSurfaceOwnership(() => queueMicrotask(reconcile));
+    const unsubscribe = observeSurfaceOwnership(queueReconcile);
     reconcile();
     return () => {
       active = false;
