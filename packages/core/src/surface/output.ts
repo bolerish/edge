@@ -21,7 +21,7 @@ export interface SurfaceEntry {
   edgeStyle: EdgeStyle;
   rect: Rectangle | null;
   insets: string[];
-  output: readonly string[] | null;
+  output: readonly [angle: string, strength: string, ...insets: string[]] | null;
   original: Array<{ name: string; value: string; priority: string }>;
 }
 
@@ -76,14 +76,18 @@ export function renderSurfaces(
         if (options.direction === 'away') angle = (angle + 180) % 360;
       }
     }
-    const values = [
-      `${angle.toFixed(ANGLE_DECIMAL_PLACES)}deg`,
-      (strength * options.intensity).toFixed(STRENGTH_DECIMAL_PLACES),
+    const outputStrength = (strength * options.intensity).toFixed(STRENGTH_DECIMAL_PLACES);
+    const previous = entry.output;
+    // The angle is invisible while a surface stays dark; writing it would restyle all its contents.
+    const staysDark = Number(outputStrength) === 0 && previous?.[1] === outputStrength;
+    const values: NonNullable<SurfaceEntry['output']> = [
+      staysDark ? previous[0] : `${angle.toFixed(ANGLE_DECIMAL_PLACES)}deg`,
+      outputStrength,
       ...entry.insets,
     ];
     outputProperties.forEach((name, index) => {
       const value = values[index];
-      if (value !== undefined && entry.output?.[index] !== value)
+      if (value !== undefined && previous?.[index] !== value)
         entry.element.style.setProperty(name, value);
     });
     entry.output = values;
