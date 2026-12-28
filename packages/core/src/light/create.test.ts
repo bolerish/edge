@@ -657,3 +657,62 @@ it.each(['input-first', 'scroll-first', 'stationary-touch'])(
     stop();
   },
 );
+
+it('leaves dark surfaces untouched while the pointer moves elsewhere, then relights them', () => {
+  const light = createLight({ motion: 'dynamic', range: 100 });
+  const { node } = element();
+  light.register(node, 'raised');
+  const stop = light.mount(document);
+  point();
+  flush();
+  const write = vi.spyOn(node.style, 'setProperty');
+  point(150, 900);
+  flush();
+  expect(node.style.getPropertyValue('--edge-strength')).toBe('0.000');
+  write.mockClear();
+  point(900, 150);
+  flush();
+  point(900, 900);
+  flush();
+  expect(write).not.toHaveBeenCalled();
+  point(150, 250);
+  flush();
+  expect(node.style.getPropertyValue('--edge-angle')).toBe('180.0deg');
+  expect(Number(node.style.getPropertyValue('--edge-strength'))).toBeGreaterThan(0);
+  stop();
+});
+
+it('applies insets and options changed in the dark on the first lit frame', () => {
+  const light = createLight({ motion: 'dynamic', range: 100 });
+  const { node } = element();
+  light.register(node, 'raised');
+  const stop = light.mount(document);
+  flush();
+  node.style.border = '3px solid';
+  light.refresh();
+  point(900, 150);
+  flush();
+  expect(node.style.getPropertyValue('--edge-inset-top')).toBe('-3px');
+  light.configure({ motion: 'dynamic', range: 100, direction: 'away' });
+  flush();
+  expect(node.style.getPropertyValue('--edge-strength')).toBe('0.000');
+  point();
+  flush();
+  expect(node.style.getPropertyValue('--edge-angle')).toBe('270.0deg');
+  light.configure({ motion: 'static', staticDirection: 45, intensity: 0 });
+  flush();
+  light.configure({ motion: 'static', staticDirection: 60, intensity: 0 });
+  flush();
+  light.configure({ motion: 'static', staticDirection: 60, intensity: 1 });
+  flush();
+  expect(node.style.getPropertyValue('--edge-angle')).toBe('60.0deg');
+  expect(node.style.getPropertyValue('--edge-strength')).toBe('0.700');
+  light.configure({ motion: 'dynamic', range: 100 });
+  point(900, 150);
+  flush();
+  expect(node.style.getPropertyValue('--edge-strength')).toBe('0.000');
+  point(150, 50);
+  flush();
+  expect(node.style.getPropertyValue('--edge-angle')).toBe('0.0deg');
+  stop();
+});
