@@ -16,11 +16,9 @@
   font-display: optional;
 }
 
-/* The range covers every non-ASCII glyph in the font. CJK text and symbols must not download it. */
 @font-face {
   font-family: 'Edge Latin Supplement';
   src: url('/fonts/edge-latin-supplement-regular.woff2') format('woff2');
-  unicode-range: U+80-205F;
   font-weight: 400;
   font-style: normal;
   font-display: optional;
@@ -29,7 +27,6 @@
 @font-face {
   font-family: 'Edge Latin Supplement';
   src: url('/fonts/edge-latin-supplement-bold.woff2') format('woff2');
-  unicode-range: U+80-205F;
   font-weight: 700;
   font-style: normal;
   font-display: optional;
