@@ -1,7 +1,7 @@
 import { renderAgentDocuments as renderLocaleAgentDocuments } from './agent-documents.js';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { overwriteServerAsyncLocalStorage, type Locale } from './paraglide/runtime.js';
-import { localeFromPath, localeNames, localePath, locales } from './shared/locale.js';
+import { localeFromPath, localePath, locales } from './shared/locale.js';
 const localeStorage = new AsyncLocalStorage<{ locale?: Locale; origin?: string }>();
 overwriteServerAsyncLocalStorage(localeStorage);
 import * as stylex from '@stylexjs/stylex';
@@ -15,7 +15,7 @@ import {
   publicPaths,
   titleFor as routeTitleFor,
 } from './docs/_shared/routes.js';
-export { publicPaths, getPagePath, localeFromPath, localeNames };
+export { publicPaths, getPagePath, localeFromPath };
 // The full fonts are in docs/fonts. The build replaces these URLs with subsets named by content.
 export const cjkFonts: Partial<Record<Locale, { family: string; file: string }>> = {
   ko: { family: 'LINE Seed KR', file: 'line-seed-kr' },

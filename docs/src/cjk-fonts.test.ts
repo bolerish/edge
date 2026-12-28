@@ -43,6 +43,10 @@ for (const { locale, family, script, language, search, term } of [
       expect(bytes).toBeGreaterThan(10_000);
       expect(bytes).toBeLessThan(200_000);
     }
+    // SIL OFL 1.1 requires the copyright notice and licence with each copy.
+    expect(await (await request.get('/fonts/LICENSE.txt')).text()).toContain(
+      'subsets of LINE Seed KR',
+    );
     expect(await fontsFor(page, locale, family, script)).toEqual([]);
 
     await page.getByRole('button', { name: language, exact: true }).click();

@@ -11,8 +11,15 @@ import { TranslateIcon } from '@phosphor-icons/react/Translate';
 import { CaretDownIcon } from '@phosphor-icons/react/CaretDown';
 import { getLocale } from '../paraglide/runtime.js';
 import { m } from '../paraglide/messages.js';
-import { localeNames, locales, localePath } from './locale.js';
+import { locales, localePath, type Locale } from './locale.js';
 
+const names: Record<Locale, string> = {
+  en: 'English',
+  ko: '한국어',
+  es: 'Español',
+  zh: '简体中文',
+  ja: '日本語',
+};
 export function LanguageMenu() {
   return (
     <DropdownMenu>
@@ -41,7 +48,7 @@ export function LanguageMenu() {
               value={locale}
               lang={locale === 'zh' ? 'zh-Hans' : locale}
             >
-              {localeNames[locale]}
+              {names[locale]}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
