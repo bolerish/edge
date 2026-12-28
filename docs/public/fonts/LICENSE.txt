@@ -2,6 +2,8 @@ LINE Seed EN, KR and JP: © LY Corporation. https://seed.line.me/
 
 Edge Latin Supplement contains a Latin/punctuation subset of LINE Seed JP, renamed for this site. Glyph designs are unchanged.
 
+The line-seed-kr and line-seed-jp files on this site are subsets of LINE Seed KR and LINE Seed JP. They contain only the characters that the Korean and Japanese pages use. Glyph designs are unchanged. The complete fonts are in docs/fonts of the source repository.
+
 Copyright 2020-2022 LY Corporation
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
